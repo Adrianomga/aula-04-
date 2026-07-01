@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Gestão da Empresa Rural 2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#2D6A4F;--gl:#40916C;--gxl:#D8F3DC;
+  --gold:#E9B949;--gd:#C9973A;
+  --cream:#F5F1E8;--paper:#FDFCF7;
+  --earth:#5C3D1E;--ink:#1C2B1E;--muted:#7A8C7D;
+  --border:rgba(45,106,79,.15);
+  --red:#C0392B;--rl:#FDECEA;
+  --r:10px;--sh:0 2px 14px rgba(29,43,30,.09)
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+
+/* ── HEADER ── */
+header{background:var(--g);color:#fff;padding:26px 20px 20px;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 18px,rgba(255,255,255,.04) 18px,rgba(255,255,255,.04) 19px)}
+.badge{display:inline-block;background:var(--gold);color:var(--earth);font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:8px;position:relative}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3.5vw,1.9rem);font-weight:900;position:relative}
+header p{font-size:.85rem;opacity:.78;margin-top:5px;position:relative}
+
+/* ── STEPPER ── */
+.stepper-bar{background:var(--paper);border-bottom:1px solid var(--border);padding:14px 16px;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.stepper{display:flex;align-items:center;max-width:680px;margin:0 auto}
+.sdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:var(--cream);color:var(--muted);font-weight:800;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;cursor:pointer}
+.sdot.active{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 0 0 4px rgba(45,106,79,.18)}
+.sdot.done{background:var(--gold);border-color:var(--gd);color:var(--earth)}
+.sline{flex:1;height:2px;background:var(--border);transition:background .3s}
+.sline.done{background:var(--gold)}
+
+/* ── LAYOUT ── */
+.wrap{display:grid;grid-template-columns:1fr 260px;gap:20px;max-width:1060px;margin:0 auto;padding:24px 14px 60px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+
+/* ── FINANCIAL SIDEBAR ── */
+.fin-sidebar{position:sticky;top:64px}
+.fin-card{background:var(--g);color:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.fin-card h3{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px}
+.fin-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.8rem}
+.fin-row:last-child{border:none;padding-top:8px;margin-top:4px}
+.fin-row.total{font-weight:800;font-size:.88rem;padding-top:10px;border-top:2px solid rgba(255,255,255,.25);margin-top:6px;border-bottom:none}
+.fin-row.sub{opacity:.75}
+.fin-label{flex:1}
+.fin-val{font-weight:800;font-family:'Playfair Display',serif;font-size:.85rem;margin-left:8px;text-align:right}
+.fin-val.pos{color:#b7e4c7}
+.fin-val.neg{color:#ffb3b3}
+.fin-val.warn{color:var(--gold)}
+.fin-val.neutral{color:#fff;opacity:.85}
+.formula{font-size:.68rem;opacity:.5;display:block;font-weight:400;font-style:italic}
+.fin-hint{font-size:.72rem;opacity:.55;margin-top:10px;line-height:1.5;border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
+@media(max-width:820px){.fin-sidebar{position:static}}
+
+/* ── PANELS ── */
+.panel{display:none}.panel.active{display:block}
+
+/* ── UNIT HEADER ── */
+.unit-hdr{margin-bottom:20px}
+.utag{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+.unit-hdr h2{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--g)}
+.unit-hdr p{color:var(--muted);font-size:.87rem;margin-top:3px}
+
+/* ── BOOK TIP ── */
+.btip{background:var(--gxl);border-left:4px solid var(--gl);border-radius:0 var(--r) var(--r) 0;padding:11px 14px;margin-bottom:18px;font-size:.84rem;color:#1a4731;line-height:1.55}
+.btip strong{font-weight:800}
+
+/* ── CARD ── */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh)}
+.ctitle{font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+
+/* ── FORM ── */
+.f{margin-bottom:12px}
+.f label{display:block;font-size:.86rem;font-weight:700;margin-bottom:4px}
+.f label small{font-weight:400;color:var(--muted);font-size:.78rem}
+input[type=text],input[type=number],select,textarea{width:100%;padding:8px 11px;border:2px solid var(--border);border-radius:7px;font-family:'Nunito',sans-serif;font-size:.9rem;color:var(--ink);background:#fff;transition:border-color .18s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gl)}
+textarea{resize:vertical;min-height:66px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:500px){.frow,.frow3{grid-template-columns:1fr}}
+
+/* ── COST ITEMS ── */
+.cost-items{display:flex;flex-direction:column;gap:6px}
+.cost-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#F0EDE4;padding:8px 10px;border-radius:7px}
+.cost-item label{font-size:.84rem;font-weight:600}
+.cost-item input{width:130px;text-align:right}
+.cost-section-total{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-weight:800;font-size:.85rem;color:var(--g)}
+
+/* ── SWOT ── */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.swot{grid-template-columns:1fr}}
+.sc label{display:block;font-weight:800;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.sc.sf label{color:#145a32}.sc.fr label{color:#7d2b0e}.sc.op label{color:#1a4c6e}.sc.am label{color:#7d5b00}
+.sc textarea{min-height:74px;font-size:.86rem}
+
+/* ── CHECKLIST ── */
+.cklist{display:flex;flex-direction:column;gap:7px}
+.cki{display:flex;align-items:center;gap:9px;background:#F0EDE4;padding:8px 11px;border-radius:7px;cursor:pointer;font-size:.88rem;font-weight:600;transition:background .15s}
+.cki:hover,.cki.chk{background:var(--gxl)}
+.cki input[type=checkbox]{width:16px;height:16px;accent-color:var(--g);cursor:pointer;flex-shrink:0}
+
+/* ── SCALE ── */
+.scale-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.scale-row label{flex:1;font-size:.88rem;font-weight:600;min-width:160px}
+.sbts{display:flex;gap:3px}
+.sb{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:#F0EDE4;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .15s;color:var(--muted);font-family:'Nunito',sans-serif}
+.sb.sel{background:var(--g);border-color:var(--g);color:#fff}
+
+/* ── STRATEGY CARDS ── */
+.stcards{display:flex;flex-direction:column;gap:9px}
+.stcard{background:#F0EDE4;border:2px solid transparent;border-radius:8px;padding:11px 13px;cursor:pointer;transition:all .2s;display:flex;gap:11px;align-items:flex-start}
+.stcard:hover,.stcard.sel{border-color:var(--g);background:var(--gxl)}
+.sticon{font-size:1.3rem;flex-shrink:0;width:30px;text-align:center}
+.sttitle{font-weight:800;font-size:.88rem;color:var(--g)}
+.stdesc{font-size:.8rem;color:var(--muted);margin-top:1px}
+
+/* ── BUTTONS ── */
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.btn{padding:11px 22px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btn-back{background:#F0EDE4;color:var(--ink)}.btn-back:hover{background:#e0dcd3}
+.btn-next{background:var(--g);color:#fff;margin-left:auto}.btn-next:hover{background:var(--gl)}
+.btn-gold{background:var(--gold);color:var(--earth)}.btn-gold:hover{background:var(--gd);color:#fff}
+
+/* ── RESULT ── */
+#rp{display:none}
+.rhdr{background:var(--g);color:#fff;border-radius:var(--r);padding:22px;margin-bottom:18px;text-align:center}
+.rhdr h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:3px}
+.rsec{margin-bottom:18px}
+.rsec h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--g);margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:7px}
+.rtbl{width:100%;border-collapse:collapse;font-size:.86rem}
+.rtbl td{padding:6px 9px;border-bottom:1px solid var(--border)}
+.rtbl td:first-child{font-weight:700;color:var(--muted);width:42%}
+.rtbl tr:last-child td{border-bottom:none}
+.swot-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:480px){.swot-r{grid-template-columns:1fr}}
+.sr{padding:9px;border-radius:7px;font-size:.83rem}
+.sr strong{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.sr.sf{background:#e9f7ef;color:#145a32}.sr.fr{background:#fdecea;color:#7d2b0e}
+.sr.op{background:#eaf3fb;color:#1a4c6e}.sr.am{background:#fef9eb;color:#7d5b00}
+.fin-result{background:var(--g);color:#fff;border-radius:var(--r);padding:18px;margin-top:10px}
+.fin-result h4{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.fr-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.85rem}
+.fr-row:last-child{border:none;font-weight:800;padding-top:9px;margin-top:4px;font-size:.92rem}
+.fr-val{font-weight:800;font-family:'Playfair Display',serif}
+.fr-val.pos{color:#b7e4c7}.fr-val.neg{color:#ffb3b3}.fr-val.warn{color:var(--gold)}
+.tag-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{background:var(--gxl);color:var(--g);font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:20px}
+.action-plan{background:#fef9eb;border:2px solid var(--gold);border-radius:var(--r);padding:14px;margin-top:10px}
+.action-plan h4{color:var(--gd);font-weight:800;font-size:.82rem;margin-bottom:7px}
+.action-plan li{font-size:.85rem;margin-bottom:4px;list-style:none;padding-left:14px;position:relative}
+.action-plan li::before{content:'→';position:absolute;left:0;color:var(--gd);font-weight:800}
+.fnav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pbtn{display:flex;align-items:center;gap:8px;background:var(--g);color:#fff;border:none;padding:12px 26px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer}
+.pbtn:hover{background:var(--gl)}
+.rbtn{display:flex;align-items:center;gap:8px;background:#F0EDE4;color:var(--ink);border:none;padding:12px 20px;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;cursor:pointer}
+.rbtn:hover{background:#e0dcd3}
+
+/* ── DEPRECIATION CALC ── */
+.dep-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:560px){.dep-grid{grid-template-columns:1fr 1fr}}
+.dep-row{background:#F7F5EF;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;position:relative}
+.dep-row .dep-remove{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--muted);font-size:1rem;cursor:pointer;line-height:1}
+.dep-row .dep-remove:hover{color:var(--red)}
+
+
+/* ── SMART DIAGNOSTICS 2.0 ── */
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 18px}
+.diag-card{background:var(--paper);border:1px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.diag-card h4{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.diag-score{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:900;color:var(--g);line-height:1.1}
+.diag-label{font-size:.82rem;font-weight:800;color:var(--ink);margin-top:3px}
+.bar{height:8px;background:#ece8dc;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gl));width:0%;transition:width .4s}
+.advice-box{border-radius:var(--r);padding:14px;margin:10px 0;border-left:5px solid var(--gl);background:#eef8f1;font-size:.86rem}
+.advice-box.warn{background:#fff8df;border-left-color:var(--gold)}.advice-box.risk{background:var(--rl);border-left-color:var(--red)}
+.advice-box strong{display:block;margin-bottom:4px;color:var(--g)}.advice-box.risk strong{color:var(--red)}.advice-box.warn strong{color:var(--gd)}
+.consult-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px}
+.consult-item{background:#F7F5EF;border:1px solid var(--border);border-radius:8px;padding:11px;font-size:.84rem}
+.consult-item strong{color:var(--g);display:block;margin-bottom:3px}
+.badge-level{display:inline-block;padding:4px 9px;border-radius:20px;font-size:.72rem;font-weight:800;margin:2px 4px 2px 0;background:var(--gxl);color:var(--g)}
+.badge-level.warn{background:#fff5d6;color:#946a00}.badge-level.risk{background:var(--rl);color:var(--red)}
+
+@media print{
+  header,.stepper-bar,.nav,.fnav,.fin-sidebar{display:none!important}
+  body{background:#fff}#rp{display:block!important}
+  .card{box-shadow:none;border:1px solid #ccc}
+  .panel{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Gestão e Planejamento Rural e Agroindústria</div>
+  <h1>Plano de Gestão da Empresa Rural 2.0</h1>
+  <p>Ferramenta completa · Unidades I a V · com Painel Financeiro ao Vivo e Diagnóstico Inteligente</p>
+</header>
+
+<div class="stepper-bar">
+  <div class="stepper" id="stepper">
+    <div class="sdot active" id="d1" onclick="go(1)">1</div><div class="sline" id="l1"></div>
+    <div class="sdot" id="d2" onclick="go(2)">2</div><div class="sline" id="l2"></div>
+    <div class="sdot" id="d3" onclick="go(3)">3</div><div class="sline" id="l3"></div>
+    <div class="sdot" id="d4" onclick="go(4)">4</div><div class="sline" id="l4"></div>
+    <div class="sdot" id="d5" onclick="go(5)">5</div>
+  </div>
+</div>
+
+<div class="wrap">
+<div id="main-col">
+
+<!-- ═══ ETAPA 1 — ADMINISTRAÇÃO RURAL (U1) ═══ -->
+<div class="panel active" id="p1">
+  <div class="unit-hdr">
+    <div class="utag">📘 Unidade I</div>
+    <h2>Administração Rural e Cadeia Produtiva</h2>
+    <p>Caracterize a propriedade e identifique sua posição no agronegócio.</p>
+  </div>
+  <div class="btip"><strong>Livro (U1):</strong> Stoner, Freeman e Gilbert Jr. (1995) definem administração como o processo de <strong>planejar, organizar, dirigir e controlar</strong> a combinação dos fatores de produção para atingir os resultados esperados. Drucker (2001) acrescenta a ênfase nas pessoas: "administração é o ato de trabalhar <em>com e através</em> de pessoas para realizar os objetivos da organização".</div>
+
+  <div class="card">
+    <div class="ctitle">Identificação da Empresa Rural</div>
+    <div class="f"><label>Nome da propriedade / produtor</label><input type="text" id="nome" placeholder="Ex.: Fazenda Santa Rita — João da Silva"></div>
+    <div class="frow">
+      <div class="f"><label>Município / Estado</label><input type="text" id="municipio" placeholder="Ex.: Maringá — PR"></div>
+      <div class="f"><label>Área total <small>(ha)</small></label><input type="number" id="area" placeholder="0" min="0" step="0.1"></div>
+    </div>
+    <div class="frow">
+      <div class="f"><label>Tipo de administração</label>
+        <select id="tipo_adm">
+          <option value="">Selecione...</option>
+          <option>Familiar</option><option>Empresarial</option>
+          <option>Misto (familiar + empregados)</option><option>Cooperativa / Associação</option>
+        </select>
+      </div>
+      <div class="f"><label>Regime de exploração</label>
+        <select id="regime">
+          <option value="">Selecione...</option>
+          <option>Proprietário</option><option>Arrendatário</option>
+          <option>Parceiro</option><option>Posseiro</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Atividade e Posição na Cadeia Produtiva</div>
+    <div class="frow">
+      <div class="f"><label>Atividade principal</label>
+        <select id="atividade">
+          <option value="">Selecione...</option>
+          <option>Agricultura — grãos</option><option>Agricultura — horticultura</option>
+          <option>Agricultura — fruticultura</option><option>Pecuária de corte</option>
+          <option>Pecuária leiteira</option><option>Avicultura</option>
+          <option>Suinocultura</option><option>Misto (lavoura + pecuária)</option>
+          <option>Agroindústria</option><option>Outra</option>
+        </select>
+      </div>
+      <div class="f"><label>Produto(s) principal(is)</label><input type="text" id="produto" placeholder="Ex.: Soja, milho, leite..."></div>
+    </div>
+    <div class="f"><label>Posição na cadeia produtiva</label>
+      <select id="cadeia">
+        <option value="">Selecione...</option>
+        <option>Antes da porteira (fornecedor de insumos)</option>
+        <option>Dentro da porteira (produtor rural)</option>
+        <option>Depois da porteira (processamento / agroindústria)</option>
+        <option>Mais de uma posição</option>
+      </select>
+    </div>
+    <div class="f"><label>Principal mercado consumidor</label><input type="text" id="mercado" placeholder="Ex.: Cooperativa, agroindústria, mercado regional..."></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Função Administrativa Mais Desenvolvida na Propriedade</div>
+    <p style="font-size:.84rem;color:var(--muted);margin-bottom:10px">Das quatro funções administrativas, avalie como a propriedade se sai em cada uma (1 = muito fraca, 5 = excelente):</p>
+    <div class="scale-row"><label>📋 Planejar <small style="font-weight:400;color:var(--muted)">(estratégias, metas, cenários)</small></label><div class="sbts" id="sc-plan"></div></div>
+    <div class="scale-row"><label>🏗 Organizar <small style="font-weight:400;color:var(--muted)">(recursos físicos e humanos)</small></label><div class="sbts" id="sc-org"></div></div>
+    <div class="scale-row"><label>🎯 Dirigir <small style="font-weight:400;color:var(--muted)">(conduzir esforços da equipe)</small></label><div class="sbts" id="sc-dir"></div></div>
+    <div class="scale-row"><label>📊 Controlar <small style="font-weight:400;color:var(--muted)">(monitorar e comparar desempenho)</small></label><div class="sbts" id="sc-ctrl"></div></div>
+  </div>
+
+  <div class="nav"><button class="btn btn-next" onclick="go(2)">Próxima →</button></div>
+</div>
+
+<!-- ═══ ETAPA 2 — EMPRESA RURAL E AMBIENTE (U2) ═══ -->
+<div class="panel" id="p2">
+  <div class="unit-hdr">
+    <div class="utag">📗 Unidade II</div>
+    <h2>Empresa Rural e seu Ambiente</h2>
+    <p>Inventarie os recursos produtivos e analise os ambientes interno e externo.</p>
+  </div>
+  <div class="btip"><strong>Livro (U2):</strong> Os <strong>recursos produtivos</strong> da empresa rural são: <em>terra</em> (fator natural — inclui todos os recursos naturais), <em>capital</em> (máquinas, benfeitorias, animais e dinheiro), <em>trabalho</em> (humano) e <em>tecnologia</em>. O gestor do agronegócio deve conhecer tanto o ambiente <strong>interno</strong> (controlável) quanto o <strong>externo</strong> (não controlável) da empresa.</div>
+
+  <div class="card">
+    <div class="ctitle">Recursos Produtivos</div>
+    <div class="frow">
+      <div class="f"><label>Área produtiva <small>(ha)</small></label><input type="number" id="areaprod" placeholder="0" min="0" step="0.1"></div>
+      <div class="f"><label>Área de preservação <small>(APP + RL, ha)</small></label><input type="number" id="areaapp" placeholder="0" min="0" step="0.1"></div>
+    </div>
+    <div class="frow">
+      <div class="f"><label>Mão de obra permanente <small>(nº pessoas)</small></label><input type="number" id="mdo" placeholder="0" min="0"></div>
+      <div class="f"><label>Mão de obra familiar <small>(nº pessoas)</small></label><input type="number" id="mdf" placeholder="0" min="0"></div>
+    </div>
+    <div class="f"><label>Nível tecnológico atual</label>
+      <select id="tecnologia">
+        <option value="">Selecione...</option>
+        <option>Baixo — predominantemente manual/tradicional</option>
+        <option>Médio — mecanização básica</option>
+        <option>Alto — mecanização avançada</option>
+        <option>Muito alto — Agricultura 5.0 (GPS, sensores, Big Data, IoT)</option>
+      </select>
+    </div>
+    <div class="f"><label>Principais máquinas e equipamentos</label><textarea id="equipamentos" placeholder="Ex.: Trator 100 cv, plantadeira, pulverizador, ordenhadeira..."></textarea></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Política Agropecuária e Crédito Rural</div>
+    <div class="frow">
+      <div class="f"><label>Linha de crédito utilizada</label>
+        <select id="credito">
+          <option value="">Selecione...</option>
+          <option>Pronaf — Agricultura Familiar</option>
+          <option>Pronamp — Médio Produtor</option>
+          <option>Recursos próprios</option>
+          <option>Financiamento bancário convencional</option>
+          <option>Cooperativa de crédito</option>
+          <option>Sem acesso a crédito</option>
+        </select>
+      </div>
+      <div class="f"><label>Participa de cooperativa?</label>
+        <select id="cooperativa">
+          <option value="">Selecione...</option>
+          <option>Sim — cooperativa de produção</option>
+          <option>Sim — cooperativa de crédito</option>
+          <option>Sim — as duas</option>
+          <option>Não</option>
+        </select>
+      </div>
+    </div>
+    <div class="f"><label>Políticas públicas que influenciam a propriedade</label><textarea id="politicas" placeholder="Ex.: Seguro rural, PAA, Programa ABC, assistência técnica..."></textarea></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Análise SWOT — Ambiente Interno e Externo</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Fatores <strong>internos</strong> (controláveis): forças e fraquezas. Fatores <strong>externos</strong> (não controláveis): oportunidades e ameaças.</p>
+    <div class="swot">
+      <div class="sc sf f"><label>💪 Forças</label><textarea id="forcas" placeholder="Solo fértil, equipe experiente, localização, tecnologia..."></textarea></div>
+      <div class="sc fr f"><label>⚠️ Fraquezas</label><textarea id="fraquezas" placeholder="Falta de capital de giro, baixa mecanização, registros precários..."></textarea></div>
+      <div class="sc op f"><label>🌱 Oportunidades</label><textarea id="oport" placeholder="Alta nos preços, abertura de mercado, Pronaf, demanda por orgânicos..."></textarea></div>
+      <div class="sc am f"><label>⛈ Ameaças</label><textarea id="ameacas" placeholder="Seca, pragas, oscilação cambial, concorrência, endividamento..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-back" onclick="go(1)">← Anterior</button>
+    <button class="btn btn-next" onclick="go(3)">Próxima →</button>
+  </div>
+</div>
+
+<!-- ═══ ETAPA 3 — SISTEMA DE INFORMAÇÕES (U3) ═══ -->
+<div class="panel" id="p3">
+  <div class="unit-hdr">
+    <div class="utag">📙 Unidade III</div>
+    <h2>Sistema de Informação e Tomada de Decisão</h2>
+    <p>Avalie os registros da propriedade e como as informações orientam as decisões.</p>
+  </div>
+  <div class="btip"><strong>Livro (U3):</strong> Como o produtor rural não pode interferir muito nos assuntos de <em>"fora da porteira"</em> (preços de insumos e produtos), é primordial que ele domine os assuntos de <strong>"dentro da porteira"</strong>, com o maior número de indicadores possíveis. Objetivos do produtor: <em>manutenção do sistema produtivo</em>, <em>atendimento às necessidades básicas</em> e <em>compensação ao capital empatado</em> (lucro).</div>
+
+  <div class="card">
+    <div class="ctitle">Objetivos do Produtor Rural</div>
+    <div class="f"><label>Objetivo principal da propriedade</label>
+      <select id="objetivo">
+        <option value="">Selecione...</option>
+        <option>Manutenção do sistema produtivo (cobrir despesas)</option>
+        <option>Atendimento às necessidades básicas da família</option>
+        <option>Compensação ao capital empatado — lucro e crescimento</option>
+        <option>Combinação dos três objetivos</option>
+      </select>
+    </div>
+    <div class="f"><label>Estratégia de racionalidade adotada</label>
+      <select id="racionalidade">
+        <option value="">Selecione...</option>
+        <option>Reduzir/racionalizar custos totais</option>
+        <option>Minimizar riscos bioclimáticos e de mercado</option>
+        <option>Maximizar renda e lucro</option>
+        <option>Equilíbrio entre custo, risco e renda</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Registros Realizados na Propriedade</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Selecione os registros que a propriedade realiza regularmente:</p>
+    <div class="cklist" id="reg-list">
+      <label class="cki"><input type="checkbox" value="Fluxo de caixa (entradas e saídas diárias)"> Fluxo de caixa (entradas e saídas diárias)</label>
+      <label class="cki"><input type="checkbox" value="Custo de produção por atividade"> Custo de produção por atividade</label>
+      <label class="cki"><input type="checkbox" value="Escrituração zootécnica (intervalo entre partos, produtividade, consumo)"> Escrituração zootécnica (intervalo entre partos, produtividade)</label>
+      <label class="cki"><input type="checkbox" value="Controle de estoque de insumos"> Controle de estoque de insumos</label>
+      <label class="cki"><input type="checkbox" value="Produtividade por talhão ou lote animal"> Produtividade por talhão ou lote animal</label>
+      <label class="cki"><input type="checkbox" value="Controle de mão de obra e horas trabalhadas"> Controle de mão de obra e horas trabalhadas</label>
+      <label class="cki"><input type="checkbox" value="Depreciação de máquinas e benfeitorias"> Depreciação de máquinas e benfeitorias</label>
+      <label class="cki"><input type="checkbox" value="Acompanhamento de preços de mercado"> Acompanhamento de preços de mercado</label>
+      <label class="cki"><input type="checkbox" value="Balanço patrimonial (ativo, passivo, PL)"> Balanço patrimonial (ativo, passivo, PL)</label>
+      <label class="cki"><input type="checkbox" value="Demonstração de renda (receitas e despesas)"> Demonstração de renda (receitas e despesas)</label>
+      <label class="cki"><input type="checkbox" value="CAR — Cadastro Ambiental Rural"> CAR — Cadastro Ambiental Rural</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Sistema de Informação</div>
+    <div class="frow">
+      <div class="f"><label>Principal fonte de informação</label>
+        <select id="fonte">
+          <option value="">Selecione...</option>
+          <option>Registros próprios da propriedade</option>
+          <option>Cooperativa ou associação</option>
+          <option>Técnico agrícola / agrônomo / veterinário</option>
+          <option>Experiência / tradição familiar</option>
+          <option>Internet e redes sociais</option>
+          <option>Combinação de várias fontes</option>
+        </select>
+      </div>
+      <div class="f"><label>Sistema de gestão utilizado</label>
+        <select id="sistema">
+          <option value="">Selecione...</option>
+          <option>Nenhum — sem registro sistemático</option>
+          <option>Caderno / controle manual em papel</option>
+          <option>Planilhas (Excel / Google Sheets)</option>
+          <option>Aplicativo de gestão rural (Aegro, FarmBox...)</option>
+          <option>Sistema ERP agrícola</option>
+        </select>
+      </div>
+    </div>
+    <div class="f"><label>Principal indicador de desempenho monitorado</label><input type="text" id="indicador" placeholder="Ex.: Produtividade (sc/ha), litros/vaca/dia, arrobas/ha, @/ano..."></div>
+    <div class="f"><label>Principal dificuldade para registrar dados</label><textarea id="difinfo" placeholder="Ex.: Falta de tempo, falta de treinamento, dados dispersos, sem hábito..."></textarea></div>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-back" onclick="go(2)">← Anterior</button>
+    <button class="btn btn-next" onclick="go(4)">Próxima →</button>
+  </div>
+</div>
+
+<!-- ═══ ETAPA 4 — CUSTOS DE PRODUÇÃO (U4) ═══ -->
+<div class="panel" id="p4">
+  <div class="unit-hdr">
+    <div class="utag">📕 Unidade IV</div>
+    <h2>Metodologia para Determinação dos Custos de Produção</h2>
+    <p>Calcule os 10 indicadores econômicos do livro com atualização em tempo real.</p>
+  </div>
+  <div class="btip"><strong>Livro (U4):</strong> <strong>RBT = Pi × Qi</strong> · <strong>MB = RB − CV</strong> · <strong>COE</strong> = custos que exigem desembolso · <strong>COT = COE + MOF + D</strong> · <strong>Cop = Capital × i</strong> (i = 6% a.a. para capital, 2–3% para terra) · <strong>CT = COT + Cop</strong> · <strong>L = RB − CT</strong> · <strong>RLop = RB − COT</strong>. A depreciação (D) é um custo econômico — não há desembolso, mas representa reposição dos bens de capital.</div>
+
+  <div class="card">
+    <div class="ctitle">Atividade Analisada</div>
+    <div class="frow">
+      <div class="f"><label>Produto / atividade</label><input type="text" id="prod" placeholder="Ex.: Soja — safra 2025/26"></div>
+      <div class="f"><label>Escala (área ou rebanho)</label><input type="text" id="escala" placeholder="Ex.: 50 ha · 40 vacas"></div>
+    </div>
+    <div class="frow">
+      <div class="f"><label>Quantidade produzida <small>(Qi)</small></label><input type="number" id="qi" placeholder="0" min="0" oninput="calc()"></div>
+      <div class="f"><label>Preço unitário <small>(Pi, R$)</small></label><input type="number" id="pi" placeholder="0.00" min="0" step="0.01" oninput="calc()"></div>
+    </div>
+    <div class="f"><label>Unidade de medida</label><input type="text" id="unidade" placeholder="Ex.: saca 60 kg, arroba, litro, caixa..."></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Custos Variáveis — CV (variam com o volume produzido)</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Sementes, fertilizantes, defensivos, combustível, mão de obra eventual, FUNRURAL, transporte.</p>
+    <div class="cost-items">
+      <div class="cost-item"><label>Sementes / Matrizes</label><input type="number" id="cv1" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Fertilizantes / Corretivos</label><input type="number" id="cv2" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Defensivos / Medicamentos</label><input type="number" id="cv3" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Combustível e lubrificantes</label><input type="number" id="cv4" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Mão de obra eventual</label><input type="number" id="cv5" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>FUNRURAL / Impostos variáveis</label><input type="number" id="cv6" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Transporte e frete</label><input type="number" id="cv7" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Outros custos variáveis</label><input type="number" id="cv8" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+    </div>
+    <div class="cost-section-total">CV Total: <span id="cv-total" style="color:var(--red)">R$ 0,00</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Custos Fixos Desembolsados — parte do COE</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Mão de obra permanente, taxas fixas, seguros, despesas financeiras — exigem desembolso.</p>
+    <div class="cost-items">
+      <div class="cost-item"><label>Mão de obra permanente contratada</label><input type="number" id="cf1" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Arrendamento / aluguel de terra</label><input type="number" id="cf2" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Taxas, impostos fixos (ITR, etc.)</label><input type="number" id="cf3" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Seguros (propriedade, seguro rural)</label><input type="number" id="cf4" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="cost-item"><label>Despesas financeiras (juros de crédito)</label><input type="number" id="cf5" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+    </div>
+    <div class="cost-section-total">CF Desembolsado: <span id="cfd-total" style="color:var(--red)">R$ 0,00</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Depreciação — D = (Vi − Vf) / Vu &nbsp;<small style="font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0">(Método Linear — único utilizado na agropecuária, conforme o livro)</small></div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Informe cada bem depreciável. A depreciação não é desembolso — é um custo econômico para manutenção do investimento (NORONHA, 1987 apud livro U4). Vi = valor inicial · Vf = valor final (sucata) · Vu = vida útil (anos).</p>
+    <div id="dep-items">
+      <div class="dep-row" data-idx="0">
+        <div class="dep-grid">
+          <div class="f"><label>Bem</label><input type="text" class="dep-nome" placeholder="Ex.: Trator" oninput="calcDep()"></div>
+          <div class="f"><label>Vi — Valor inicial (R$)</label><input type="number" class="dep-vi" placeholder="0,00" min="0" step="0.01" oninput="calcDep()"></div>
+          <div class="f"><label>Vf — Valor final / sucata (R$)</label><input type="number" class="dep-vf" placeholder="0,00" min="0" step="0.01" oninput="calcDep()"></div>
+          <div class="f"><label>Vu — Vida útil (anos)</label><input type="number" class="dep-vu" placeholder="0" min="1" step="1" oninput="calcDep()"></div>
+          <div class="f"><label>D anual calculada</label><input type="text" class="dep-result" readonly placeholder="R$ —" style="background:#f0f0f0;font-weight:800;color:var(--g)"></div>
+          <div class="f" style="display:flex;align-items:flex-end"><label>Capital Médio = (Vi+Vf)/2</label><input type="text" class="dep-cm" readonly placeholder="R$ —" style="background:#f0f0f0;font-weight:700;color:var(--muted)"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center">
+      <button type="button" onclick="addDepRow()" style="padding:7px 14px;background:var(--gxl);border:2px solid var(--gl);border-radius:7px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;color:var(--g);cursor:pointer">+ Adicionar bem</button>
+      <div class="cost-section-total" style="margin:0">Depreciação Total (D): <span id="dep-total-display" style="color:var(--red)">R$ 0,00</span></div>
+    </div>
+    <input type="hidden" id="dep" value="0">
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Mão de Obra Familiar (MOF) e Custo de Oportunidade (Cop)</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">MOF e Depreciação integram o COT mas <strong>não</strong> o COE — são custos econômicos sem desembolso. O Cop usa taxa de 6% a.a. para capital e 2–3% para terra (Marion, 2017 apud livro U4).</p>
+    <div class="cost-items">
+      <div class="cost-item"><label>Mão de Obra Familiar — MOF <small style="color:var(--muted)">(valorada pelo salário de mercado equivalente)</small></label><input type="number" id="mof" placeholder="R$ 0,00" min="0" step="0.01" oninput="calc()"></div>
+    </div>
+    <div class="frow" style="margin-top:10px">
+      <div class="f"><label>Capital médio empatado total <small>(R$) — soma dos capitais médios dos bens</small></label><input type="number" id="cap" placeholder="0,00" min="0" step="0.01" oninput="calc()"></div>
+      <div class="f"><label>Taxa de juros alternativa <small>(% a.a. — 6% capital / 2–3% terra)</small></label><input type="number" id="taxa" value="6" min="0" max="100" step="0.1" oninput="calc()"></div>
+    </div>
+    <div class="cost-section-total">Custo de Oportunidade (Cop = Capital × i): <span id="cop-val" style="color:var(--red)">R$ 0,00</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Empreendedorismo — Diagnóstico</div>
+    <div class="f"><label>A propriedade tem postura empreendedora ou operacional?</label>
+      <select id="postura">
+        <option value="">Selecione...</option>
+        <option>Predominantemente operacional — foco no dia a dia, sem visão estratégica</option>
+        <option>Em transição — começa a planejar, mas ainda muito reativo</option>
+        <option>Empreendedora — visão de negócio, inovação e planejamento estratégico</option>
+      </select>
+    </div>
+    <div class="f"><label>Principal inovação implantada ou planejada</label><textarea id="inovacao" placeholder="Ex.: Irrigação por gotejamento, rastreabilidade de rebanho, venda direta ao consumidor..."></textarea></div>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-back" onclick="go(3)">← Anterior</button>
+    <button class="btn btn-next" onclick="go(5)">Próxima →</button>
+  </div>
+</div>
+
+<!-- ═══ ETAPA 5 — GESTÃO ESTRATÉGICA (U5) ═══ -->
+<div class="panel" id="p5">
+  <div class="unit-hdr">
+    <div class="utag">📒 Unidade V</div>
+    <h2>Gestão Estratégica da Empresa Rural</h2>
+    <p>Decida o que, quanto e como produzir; avalie viabilidades; escolha os focos e estratégias.</p>
+  </div>
+  <div class="btip"><strong>Livro (U5):</strong> Gestionar estrategicamente é administrar o negócio levando em conta os recursos internos e os externos do ambiente empresarial, posicionando a organização de modo que garanta o sucesso continuado. O gestor moderno <strong>produz o que se vende</strong>, não vende o que produziu. A gestão estratégica tem três focos: qualidade dos processos, pessoas e meio ambiente.</div>
+
+  <div class="card">
+    <div class="ctitle">As 3 Grandes Decisões do Gestor</div>
+    <div class="f"><label>🌾 O QUE produzir?</label><textarea id="dec_oque" placeholder="Qual produto/atividade? Baseie na demanda do mercado e nos seus recursos disponíveis..."></textarea></div>
+    <div class="f"><label>📐 QUANTO produzir?</label><textarea id="dec_qtd" placeholder="Qual escala? Considere área, capital disponível e a demanda do mercado..."></textarea></div>
+    <div class="f"><label>⚙️ COMO produzir?</label><textarea id="dec_como" placeholder="Qual tecnologia e sistema de produção? ILP, irrigação, orgânico, convencional..."></textarea></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Análise de Viabilidade do Planejamento</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Avalie cada tipo de viabilidade de 1 (muito ruim) a 5 (excelente):</p>
+    <div class="scale-row"><label>🔧 Técnica <small style="font-weight:400;color:var(--muted)">(insumos, equipamentos, know-how disponíveis)</small></label><div class="sbts" id="sc-tec"></div></div>
+    <div class="scale-row"><label>💰 Econômica <small style="font-weight:400;color:var(--muted)">(custos, receitas, rentabilidade)</small></label><div class="sbts" id="sc-eco"></div></div>
+    <div class="scale-row"><label>🏛 Política/Institucional <small style="font-weight:400;color:var(--muted)">(legalidade, aceitação, regularização)</small></label><div class="sbts" id="sc-pol"></div></div>
+    <div class="scale-row"><label>🌿 Social e Ambiental <small style="font-weight:400;color:var(--muted)">(impactos, APPs, Código Florestal)</small></label><div class="sbts" id="sc-amb"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Os 3 Focos da Gestão Estratégica</div>
+    <div class="f"><label>📋 Qualidade dos processos <small style="font-weight:400;color:var(--muted)">(dados, escrituração, padronização — fim do amadorismo)</small></label><textarea id="fproc" placeholder="Ex.: Implantar escrituração zootécnica, registrar produtividade por talhão, eliminar desperdícios..."></textarea></div>
+    <div class="f"><label>👥 Pessoas — Talentos Humanos <small style="font-weight:400;color:var(--muted)">(mais importante que o capital de giro)</small></label><textarea id="fpes" placeholder="Ex.: Capacitar funcionário de ordenha, definir funções por escrito, liderança participativa..."></textarea></div>
+    <div class="f"><label>🌍 Meio Ambiente <small style="font-weight:400;color:var(--muted)">(APPs, Código Florestal Lei 12.651/2012, responsabilidade ecológica)</small></label><textarea id="famb" placeholder="Ex.: Regularizar APPs, adequar Reserva Legal, manejo sustentável de solo..."></textarea></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Estratégias Práticas de Negócio — as 5 Estratégias do Livro</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Selecione as que a propriedade vai priorizar:</p>
+    <div class="stcards">
+      <div class="stcard" onclick="this.classList.toggle('sel')" data-v="Finanças: fluxo de caixa diário, planilha de metas e controle de custos de produção">
+        <div class="sticon">💰</div><div><div class="sttitle">Finanças</div><div class="stdesc">Conciliação diária do caixa, planilha de metas, análise de custos.</div></div>
+      </div>
+      <div class="stcard" onclick="this.classList.toggle('sel')" data-v="Produção: Agricultura 5.0 — GPS, sensores, IoT, robotização e Big Data">
+        <div class="sticon">🌱</div><div><div class="sttitle">Produção</div><div class="stdesc">Agricultura 5.0: GPS, sensores, internet das coisas, robotização, Big Data.</div></div>
+      </div>
+      <div class="stcard" onclick="this.classList.toggle('sel')" data-v="Compras: crédito rural (Pronaf/Pronamp) e compras conjuntas via cooperativa">
+        <div class="sticon">🛒</div><div><div class="sttitle">Compras e Suprimentos</div><div class="stdesc">Pronaf/Pronamp, compras conjuntas via cooperativas e associações.</div></div>
+      </div>
+      <div class="stcard" onclick="this.classList.toggle('sel')" data-v="RH: definição de funções, liderança participativa e programas de capacitação">
+        <div class="sticon">👥</div><div><div class="sttitle">Recursos Humanos</div><div class="stdesc">Funções bem definidas, liderança participativa, capacitação.</div></div>
+      </div>
+      <div class="stcard" onclick="this.classList.toggle('sel')" data-v="Vendas e Marketing: vendas fracionadas em lotes, rastreabilidade e agregação de valor">
+        <div class="sticon">📈</div><div><div class="sttitle">Vendas e Marketing</div><div class="stdesc">Vendas em lotes, rastreabilidade, agregação de valor ao produto.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">Plano de Ação</div>
+    <div class="f"><label>✅ Próximos 30 dias</label><textarea id="a30" placeholder="Ex.: Abrir planilha de fluxo de caixa, listar todos os custos fixos..."></textarea></div>
+    <div class="f"><label>📅 Próximos 6 meses</label><textarea id="a6m" placeholder="Ex.: Regularizar CAR, implantar escrituração zootécnica, negociar Pronaf..."></textarea></div>
+    <div class="f"><label>🏆 Longo prazo (1–3 anos)</label><textarea id="alp" placeholder="Ex.: Ampliar área irrigada, obter certificação orgânica, implantar rastreabilidade..."></textarea></div>
+  </div>
+
+  <div class="nav">
+    <button class="btn btn-back" onclick="go(4)">← Anterior</button>
+    <button class="btn btn-gold" onclick="genResult()">🌾 Gerar Plano Completo</button>
+  </div>
+</div>
+
+<!-- ═══ RESULTADO ═══ -->
+<div id="rp">
+  <div class="rhdr"><h2 id="rt">Plano de Gestão da Empresa Rural</h2><p id="rsub"></p></div>
+
+  <div class="rsec" id="smartdash">
+    <h3>🧭 Diagnóstico Inteligente da Gestão Rural</h3>
+    <div class="diag-grid" id="diag-cards"></div>
+    <div id="diag-summary"></div>
+    <div class="card" style="margin-top:10px">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--g);margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--gold)">🧩 Alertas de Coerência e Recomendações</h3>
+      <div class="consult-list" id="diag-alerts"></div>
+    </div>
+  </div>
+  <div class="rsec"><h3>📘 U I — Administração Rural e Cadeia Produtiva</h3><div class="card"><table class="rtbl" id="ru1"></table></div></div>
+  <div class="rsec"><h3>📗 U II — Recursos Produtivos e Ambiente</h3><div class="card"><table class="rtbl" id="ru2"></table><div class="swot-r" id="rswot"></div></div></div>
+  <div class="rsec"><h3>📙 U III — Sistema de Informação</h3><div class="card"><table class="rtbl" id="ru3"></table><div id="rregs" style="margin-top:10px"></div></div></div>
+  <div class="rsec"><h3>📕 U IV — Custos de Produção e Resultado Econômico</h3><div class="card"><table class="rtbl" id="ru4a"></table><div class="fin-result" id="rfin"></div></div></div>
+  <div class="rsec"><h3>📒 U V — Gestão Estratégica</h3>
+    <div class="card"><table class="rtbl" id="ru5a"></table></div>
+    <div class="card" style="margin-top:10px"><table class="rtbl" id="ru5b"></table></div>
+    <div class="card" style="margin-top:10px"><div id="rstrats"></div></div>
+    <div class="action-plan"><h4>⚡ Plano de Ação</h4><ul id="racoes"></ul></div>
+  </div>
+  <div class="fnav">
+    <button class="rbtn" onclick="location.reload()">↺ Novo Plano</button>
+    <button class="pbtn" onclick="window.print()">🖨 Imprimir</button>
+  </div>
+</div>
+
+</div><!-- /main-col -->
+
+<!-- ═══ FINANCIAL SIDEBAR ═══ -->
+<div class="fin-sidebar">
+  <div class="fin-card">
+    <h3>📊 Painel Financeiro ao Vivo</h3>
+
+    <div class="fin-row">
+      <span class="fin-label">Renda Bruta Total<span class="formula">RBT = Pi × Qi</span></span>
+      <span class="fin-val neutral" id="s-rb">R$ —</span>
+    </div>
+    <div class="fin-row sub">
+      <span class="fin-label">(−) Custos Variáveis<span class="formula">CV = sementes + insumos + ...</span></span>
+      <span class="fin-val neutral" id="s-cv">R$ —</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Margem Bruta<span class="formula">MB = RBT − CV</span></span>
+      <span class="fin-val warn" id="s-mb">R$ —</span>
+    </div>
+    <div style="height:6px"></div>
+    <div class="fin-row sub">
+      <span class="fin-label">(+) Custos Fixos Desembolsados<span class="formula">CF = MO permanente + taxas + ...</span></span>
+      <span class="fin-val neutral" id="s-cfd">R$ —</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Custo Operacional Efetivo<span class="formula">COE = CV + CF desembolsados</span></span>
+      <span class="fin-val neutral" id="s-coe">R$ —</span>
+    </div>
+    <div class="fin-row sub">
+      <span class="fin-label">(+) Mão de Obra Familiar<span class="formula">MOF — sem desembolso</span></span>
+      <span class="fin-val neutral" id="s-mof">R$ —</span>
+    </div>
+    <div class="fin-row sub">
+      <span class="fin-label">(+) Depreciação<span class="formula">D = (Vi − Vf) / Vu</span></span>
+      <span class="fin-val neutral" id="s-dep">R$ —</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Custo Operacional Total<span class="formula">COT = COE + MOF + D</span></span>
+      <span class="fin-val neutral" id="s-cot">R$ —</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Renda Líquida Operacional<span class="formula">RLop = RBT − COT</span></span>
+      <span class="fin-val" id="s-rlop">R$ —</span>
+    </div>
+    <div style="height:6px"></div>
+    <div class="fin-row sub">
+      <span class="fin-label">(+) Custo de Oportunidade<span class="formula">Cop = Capital × i (6% a.a.)</span></span>
+      <span class="fin-val neutral" id="s-cop">R$ —</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Custo Total de Produção<span class="formula">CT = COT + Cop</span></span>
+      <span class="fin-val neutral" id="s-ct">R$ —</span>
+    </div>
+    <div class="fin-row total">
+      <span class="fin-label">Lucro ou Renda Líquida<span class="formula">L = RBT − CT</span></span>
+      <span class="fin-val" id="s-l">R$ —</span>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.2);margin:10px 0 8px"></div>
+    <div style="font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:6px">Indicadores Relativos (U IV)</div>
+
+    <div class="fin-row">
+      <span class="fin-label">Lucratividade<span class="formula">L / RBT × 100</span></span>
+      <span class="fin-val warn" id="s-lucrativ">—</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Rentabilidade<span class="formula">L / Capital × 100</span></span>
+      <span class="fin-val warn" id="s-rentab">—</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Índice Benefício/Custo<span class="formula">RBT / CT  (ideal &gt; 1)</span></span>
+      <span class="fin-val warn" id="s-ibc">—</span>
+    </div>
+    <div class="fin-row">
+      <span class="fin-label">Ponto de Equilíbrio Físico<span class="formula">Q = CF / (P − CVM)</span></span>
+      <span class="fin-val warn" id="s-pe">—</span>
+    </div>
+
+    <div class="fin-hint">Preencha os dados na Etapa 4 para ver os cálculos ao vivo, com as fórmulas da Unidade IV do livro.</div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ── STEPPER ── */
+let cur=1;
+function go(n){
+  document.getElementById('p'+cur).classList.remove('active');
+  document.getElementById('rp').style.display='none';
+  for(let i=1;i<=5;i++){
+    const d=document.getElementById('d'+i);
+    d.classList.remove('active','done');
+    if(i<n)d.classList.add('done'); if(i===n)d.classList.add('active');
+    if(i<5)document.getElementById('l'+i).classList.toggle('done',i<n);
+  }
+  cur=n;
+  document.getElementById('p'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── SCALES ── */
+['sc-plan','sc-org','sc-dir','sc-ctrl','sc-tec','sc-eco','sc-pol','sc-amb'].forEach(id=>{
+  const w=document.getElementById(id); if(!w)return;
+  for(let i=1;i<=5;i++){
+    const b=document.createElement('button');
+    b.className='sb';b.textContent=i;b.type='button';
+    b.onclick=()=>{w.querySelectorAll('.sb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};
+    w.appendChild(b);
+  }
+});
+
+/* ── CHECKLIST STYLE ── */
+document.querySelectorAll('.cki input[type=checkbox]').forEach(cb=>{
+  cb.addEventListener('change',()=>cb.closest('.cki').classList.toggle('chk',cb.checked));
+});
+
+/* ── DEPRECIATION CALCULATOR ── */
+let depRowCount = 1;
+
+function addDepRow() {
+  depRowCount++;
+  const div = document.createElement('div');
+  div.className = 'dep-row';
+  div.dataset.idx = depRowCount;
+  div.innerHTML = `
+    <button type="button" class="dep-remove" onclick="this.closest('.dep-row').remove();calcDep()" title="Remover">✕</button>
+    <div class="dep-grid">
+      <div class="f"><label>Bem</label><input type="text" class="dep-nome" placeholder="Ex.: Benfeitoria" oninput="calcDep()"></div>
+      <div class="f"><label>Vi — Valor inicial (R$)</label><input type="number" class="dep-vi" placeholder="0,00" min="0" step="0.01" oninput="calcDep()"></div>
+      <div class="f"><label>Vf — Valor final / sucata (R$)</label><input type="number" class="dep-vf" placeholder="0,00" min="0" step="0.01" oninput="calcDep()"></div>
+      <div class="f"><label>Vu — Vida útil (anos)</label><input type="number" class="dep-vu" placeholder="0" min="1" step="1" oninput="calcDep()"></div>
+      <div class="f"><label>D anual calculada</label><input type="text" class="dep-result" readonly placeholder="R$ —" style="background:#f0f0f0;font-weight:800;color:var(--g)"></div>
+      <div class="f"><label>Capital Médio = (Vi+Vf)/2</label><input type="text" class="dep-cm" readonly placeholder="R$ —" style="background:#f0f0f0;font-weight:700;color:var(--muted)"></div>
+    </div>`;
+  document.getElementById('dep-items').appendChild(div);
+}
+
+function calcDep() {
+  let totalD = 0;
+  document.querySelectorAll('.dep-row').forEach(row => {
+    const vi = parseFloat(row.querySelector('.dep-vi')?.value) || 0;
+    const vf = parseFloat(row.querySelector('.dep-vf')?.value) || 0;
+    const vu = parseFloat(row.querySelector('.dep-vu')?.value) || 0;
+    const d = vu > 0 ? (vi - vf) / vu : 0;
+    const cm = (vi + vf) / 2;
+    const rEl = row.querySelector('.dep-result');
+    const cmEl = row.querySelector('.dep-cm');
+    if (rEl) rEl.value = vu > 0 ? fmt(d) : 'Informe Vu';
+    if (cmEl) cmEl.value = vi > 0 ? fmt(cm) : '—';
+    totalD += d;
+  });
+  const depEl = document.getElementById('dep');
+  if (depEl) depEl.value = totalD.toFixed(2);
+  const dispEl = document.getElementById('dep-total-display');
+  if (dispEl) dispEl.textContent = fmt(totalD);
+  calc();
+}
+
+
+const fmt=n=>n===null?'R$ —':'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const n=id=>parseFloat(document.getElementById(id)?.value)||0;
+
+function setSFin(id,val,mode){
+  const el=document.getElementById(id); if(!el)return;
+  el.textContent=fmt(val);
+  el.className='fin-val '+(mode||'neutral');
+}
+
+function calc(){
+  const qi=n('qi'),pi=n('pi');
+  const rb=qi*pi;
+  const cv=n('cv1')+n('cv2')+n('cv3')+n('cv4')+n('cv5')+n('cv6')+n('cv7')+n('cv8');
+  const cfd=n('cf1')+n('cf2')+n('cf3')+n('cf4')+n('cf5');
+  const dep=n('dep'),mof=n('mof');
+  const cop=n('cap')*(n('taxa')/100);
+  const mb=rb-cv;
+  const coe=cv+cfd;
+  const cot=coe+mof+dep;
+  const ct=cot+cop;
+  const rlop=rb-cot;
+  const lucro=rb-ct;
+
+  // Indicadores adicionais — todos definidos na Unidade IV do livro
+  // Lucratividade = (L / RBT) × 100
+  const lucrativ = rb>0 ? (lucro/rb*100) : null;
+  // Rentabilidade = (L / Capital) × 100
+  const capital = n('cap');
+  const rentab = capital>0 ? (lucro/capital*100) : null;
+  // Índice Benefício/Custo = RBT / CT
+  const ibc = ct>0 ? rb/ct : null;
+  // Ponto de Equilíbrio Físico: Q = CF / (P − CVM)  onde CF = CT − CV, CVM = CV/Qi
+  // Livro: "quantidade física de produção para que o valor dela fosse igual ao total de custos"
+  const cf_total = ct - cv; // custos fixos totais (CT - CV)
+  const cvm = qi>0 ? cv/qi : 0; // custo variável médio por unidade
+  const pe = (pi>0 && pi>cvm) ? cf_total/(pi-cvm) : null;
+
+  // update section totals
+  const cvT=document.getElementById('cv-total');
+  if(cvT)cvT.textContent=fmt(cv);
+  const cfdT=document.getElementById('cfd-total');
+  if(cfdT)cfdT.textContent=fmt(cfd);
+  const copV=document.getElementById('cop-val');
+  if(copV)copV.textContent=fmt(cop);
+
+  // sidebar
+  setSFin('s-rb',  rb,    'neutral');
+  setSFin('s-cv',  cv,    'neutral');
+  setSFin('s-mb',  mb,    mb>=0?'warn':'neg');
+  setSFin('s-cfd', cfd,   'neutral');
+  setSFin('s-coe', coe,   'neutral');
+  setSFin('s-mof', mof,   'neutral');
+  setSFin('s-dep', dep,   'neutral');
+  setSFin('s-cot', cot,   'neutral');
+  setSFin('s-rlop',rlop,  rlop>=0?'pos':'neg');
+  setSFin('s-cop', cop,   'neutral');
+  setSFin('s-ct',  ct,    'neutral');
+  setSFin('s-l',   lucro, lucro>=0?'pos':'neg');
+
+  // Indicadores adicionais
+  const fmtPct = v => v===null ? '—' : v.toFixed(1)+'%';
+  const fmtIBC = v => v===null ? '—' : v.toFixed(2);
+  const fmtPE  = v => v===null ? '—' : Math.ceil(v).toLocaleString('pt-BR')+' '+( (document.getElementById('unidade')?.value)||'un.' );
+  const elLuc = document.getElementById('s-lucrativ'); if(elLuc) elLuc.textContent = fmtPct(lucrativ);
+  const elRen = document.getElementById('s-rentab');   if(elRen) elRen.textContent = fmtPct(rentab);
+  const elIBC = document.getElementById('s-ibc');      if(elIBC) elIBC.textContent = fmtIBC(ibc);
+  const elPE  = document.getElementById('s-pe');       if(elPE)  elPE.textContent  = fmtPE(pe);
+}
+
+/* ── HELPERS ── */
+const v=id=>(document.getElementById(id)||{}).value||'—';
+const sv=id=>{const el=document.querySelector('#'+id+' .sb.sel');return el?el.textContent+'/5':'—'};
+const regs=()=>[...document.querySelectorAll('#reg-list input:checked')].map(c=>c.value);
+const strats=()=>[...document.querySelectorAll('.stcard.sel')].map(c=>c.dataset.v);
+const rows=arr=>arr.map(r=>`<tr><td>${r[0]}</td><td>${r[1]||'—'}</td></tr>`).join('');
+
+
+function scVal(id){const el=document.querySelector('#'+id+' .sb.sel');return el?parseInt(el.textContent,10):0;}
+function percent(x){return Math.max(0,Math.min(100,Math.round(x)));}
+function levelByScore(s){if(s>=85)return ['Excelente','']; if(s>=70)return ['Bom','']; if(s>=50)return ['Em transição','warn']; return ['Crítico','risk'];}
+function wordCount(id){const txt=(document.getElementById(id)?.value||'').trim(); return txt?txt.split(/\s+/).length:0;}
+function hasText(id){return wordCount(id)>=3;}
+function techRank(){const t=v('tecnologia'); if(t.includes('Muito alto'))return 4; if(t.includes('Alto'))return 3; if(t.includes('Médio'))return 2; if(t.includes('Baixo'))return 1; return 0;}
+function selectedStrategyTitles(){return [...document.querySelectorAll('.stcard.sel .sttitle')].map(e=>e.textContent.trim());}
+function cardHtml(title,score,label){const lv=levelByScore(score);return `<div class="diag-card"><h4>${title}</h4><div class="diag-score">${score}%</div><div class="diag-label"><span class="badge-level ${lv[1]}">${lv[0]}</span>${label}</div><div class="bar"><span style="width:${score}%"></span></div></div>`;}
+function alertHtml(title,text,type=''){return `<div class="consult-item ${type}"><strong>${title}</strong>${text}</div>`;}
+function buildSmartDiagnostics(fin){
+  // Administração: média das 4 funções avaliadas pelo aluno (escala 1–5), convertida em %
+  const admin = percent(((scVal('sc-plan')+scVal('sc-org')+scVal('sc-dir')+scVal('sc-ctrl'))/20)*100);
+
+  // Sistema de informação: % dos 11 registros do livro que a propriedade realiza
+  const registros = regs().length;
+  const info = percent((registros/11)*100);
+
+  // Viabilidade: média das 4 viabilidades avaliadas (técnica, econômica, política, ambiental)
+  const viab = percent(((scVal('sc-tec')+scVal('sc-eco')+scVal('sc-pol')+scVal('sc-amb'))/20)*100);
+
+  // Estratégia: % das 5 estratégias práticas do livro (U5) selecionadas
+  const stratCount = strats().length;
+  const strat = percent((stratCount/5)*100);
+
+  // Resultado econômico: baseado diretamente nos indicadores do livro (L, RLop, MB)
+  // Sem pesos inventados — usa a hierarquia de indicadores da Unidade IV
+  let econ = 0;
+  if(fin.rb > 0){
+    if(fin.lucro > 0)       econ = 85; // L > 0: atividade remunera o capital (livro: meta ideal)
+    else if(fin.rlop > 0)   econ = 60; // RLop > 0, L <= 0: viável operacionalmente, Cop corrói o lucro
+    else if(fin.mb > 0)     econ = 35; // MB > 0, RLop <= 0: cobre insumos mas não custos operacionais
+    else                    econ = 10; // MB <= 0: crítico — cada unidade produzida gera prejuízo
+  }
+
+  const scores = {admin, info, econ, viab, strat};
+  const alerts = [];
+
+  if(scVal('sc-ctrl')<=2)
+    alerts.push(['Controle administrativo frágil',
+      'A função controle foi avaliada com nota baixa. Sem controle, a empresa não compara o planejado com o realizado nem corrige desvios — conceito central da Unidade I do livro.',
+      'risk']);
+
+  if(info<40)
+    alerts.push(['Sistema de informação insuficiente',
+      `Foram marcados apenas ${registros} de 11 registros. A Unidade III reforça que a decisão rural precisa de registros permanentes, indicadores e dados confiáveis para reduzir o improviso.`,
+      'risk']);
+
+  if(!regs().some(r=>r.includes('Custo de produção')))
+    alerts.push(['Falta controle de custo por atividade',
+      'Sem o custo de produção registrado por atividade, o gestor não consegue calcular MB, COE, COT e CT — os indicadores centrais da Unidade IV.',
+      'warn']);
+
+  if(!regs().some(r=>r.includes('Fluxo de caixa')))
+    alerts.push(['Fluxo de caixa não registrado',
+      'A Unidade V recomenda a conciliação diária do caixa como primeiro passo da estratégia financeira. É o controle mais básico e mais impactante.',
+      'warn']);
+
+  if(fin.lucro < 0)
+    alerts.push(['Resultado econômico negativo',
+      'O Lucro (L = RBT − CT) ficou negativo. O plano precisa ser revisto: reduzir custos variáveis, rever escala de produção ou questionar o custo de oportunidade do capital empregado.',
+      'risk']);
+  else if(fin.rlop > 0 && fin.lucro < fin.rlop)
+    alerts.push(['Atenção ao custo de oportunidade',
+      'A Renda Líquida Operacional é positiva, mas o Custo de Oportunidade (Cop = Capital × i) reduz o Lucro final. Esse é o ponto que distingue resultado contábil de resultado econômico — conceito-chave da Unidade IV.',
+      'warn']);
+
+  if(techRank()<=2 && (v('dec_como').toLowerCase().includes('big data') || v('dec_como').toLowerCase().includes('sensores') || selectedStrategyTitles().includes('Produção')))
+    alerts.push(['Tecnologia pretendida exige preparação',
+      'A propriedade está em nível tecnológico médio ou baixo, mas o plano aponta para Agricultura 5.0 (sensores, Big Data). O caminho é coerente com a Unidade V, desde que o plano de ação inclua capacitação e implantação gradual.',
+      'warn']);
+
+  if(scVal('sc-amb')<=2)
+    alerts.push(['Viabilidade socioambiental baixa',
+      'A Unidade V inclui APPs, Código Florestal e sustentabilidade como foco estratégico obrigatório. Essa avaliação baixa deve virar prioridade no plano de ação dos próximos 6 meses.',
+      'risk']);
+
+  if(!selectedStrategyTitles().includes('Recursos Humanos'))
+    alerts.push(['Estratégia de Recursos Humanos não priorizada',
+      'A Unidade V destaca os talentos humanos como mais importantes que o capital de giro. Considere incluir capacitação ou liderança participativa no plano de ação.',
+      'warn']);
+
+  if(stratCount < 3)
+    alerts.push(['Poucas estratégias priorizadas',
+      'A Unidade V apresenta cinco estratégias práticas. Selecionar poucas pode ser intencional, mas o plano deve justificar claramente o foco escolhido.',
+      'warn']);
+
+  if(alerts.length === 0)
+    alerts.push(['Coerência geral adequada',
+      'As escolhas estão bem alinhadas às Unidades I a V: planejamento, controle financeiro, custos, tecnologia, sustentabilidade e estratégia aparecem de forma integrada.',
+      '']);
+
+  return {scores, alerts};
+}
+function renderDiagnostics(diag){
+  const s=diag.scores;
+  // 5 dimensões com base direta no livro — sem "Maturidade Geral" com pesos arbitrários
+  document.getElementById('diag-cards').innerHTML =
+    cardHtml('Administração (U I)',s.admin,'média das 4 funções: planejar, organizar, dirigir e controlar')+
+    cardHtml('Sistema de Informação (U III)',s.info,'% dos 11 registros do livro realizados pela propriedade')+
+    cardHtml('Resultado Econômico (U IV)',s.econ,'baseado em L, RLop e MB — indicadores da Unidade IV')+
+    cardHtml('Viabilidade (U V)',s.viab,'média das 4 viabilidades: técnica, econômica, política e socioambiental')+
+    cardHtml('Estratégia Prática (U V)',s.strat,'% das 5 estratégias do livro selecionadas');
+  document.getElementById('diag-summary').innerHTML =
+    `<div class="advice-box ${parecer(diag.fin).cls}"><strong>Leitura dos indicadores</strong>${parecer(diag.fin).txt}</div>`;
+  document.getElementById('diag-alerts').innerHTML = diag.alerts.map(a=>alertHtml(a[0],a[1],a[2])).join('');
+}
+function parecer(fin){
+  if(!fin || fin.rb===0) return {cls:'',txt:'Preencha os dados financeiros na Etapa 4 para gerar a leitura dos indicadores econômicos.'};
+  if(fin.lucro>0)   return {cls:'',    txt:'O Lucro (L = RBT − CT) é positivo: a atividade remunera todos os fatores de produção, inclusive o capital de oportunidade. Resultado ideal segundo o livro (Unidade IV).'};
+  if(fin.rlop>0)    return {cls:'warn',txt:'A Renda Líquida Operacional é positiva, mas o Custo de Oportunidade corrói o Lucro final. A atividade é viável operacionalmente, mas ainda não remunera adequadamente o capital empatado (Unidade IV).'};
+  if(fin.mb>0)      return {cls:'warn',txt:'A Margem Bruta é positiva, mas a propriedade não cobre o Custo Operacional Total. Os custos fixos e os econômicos (MOF e Depreciação) comprometem o resultado. Revisar escala ou estrutura de custos (Unidade IV).'};
+  return {cls:'risk',txt:'A Margem Bruta é negativa: os Custos Variáveis superam a Renda Bruta. Situação crítica — cada unidade produzida gera prejuízo. A atividade ou os preços precisam ser revistos urgentemente (Unidade IV).'};
+}
+function diagnosticText(s){
+  // mantido por compatibilidade mas não usado — parecer() usa os indicadores reais do livro
+  return '';
+}
+
+/* ── RESULT ── */
+function genResult(){
+  const rb=n('qi')*n('pi');
+  const cv=n('cv1')+n('cv2')+n('cv3')+n('cv4')+n('cv5')+n('cv6')+n('cv7')+n('cv8');
+  const cfd=n('cf1')+n('cf2')+n('cf3')+n('cf4')+n('cf5');
+  const dep=n('dep'),mof=n('mof');
+  const cop=n('cap')*(n('taxa')/100);
+  const mb=rb-cv;
+  const coe=cv+cfd;
+  const cot=coe+mof+dep;
+  const ct=cot+cop;
+  const rlop=rb-cot;
+  const lucro=rb-ct;
+
+  document.getElementById('rt').textContent=v('nome')!=='—'?'Plano de Gestão — '+v('nome'):'Plano de Gestão da Empresa Rural';
+  document.getElementById('rsub').textContent=(v('municipio')!=='—'?v('municipio')+' · ':'')+'Unidades I a V';
+
+  document.getElementById('ru1').innerHTML=rows([
+    ['Propriedade / Produtor',v('nome')],['Município',v('municipio')],
+    ['Área total',v('area')!=='—'?v('area')+' ha':'—'],
+    ['Tipo de adm.',v('tipo_adm')],['Regime',v('regime')],
+    ['Atividade',v('atividade')],['Produto(s)',v('produto')],
+    ['Posição na cadeia',v('cadeia')],['Mercado consumidor',v('mercado')],
+    ['Planejar',sv('sc-plan')],['Organizar',sv('sc-org')],
+    ['Dirigir',sv('sc-dir')],['Controlar',sv('sc-ctrl')],
+  ]);
+
+  document.getElementById('ru2').innerHTML=rows([
+    ['Área produtiva',v('areaprod')!=='—'?v('areaprod')+' ha':'—'],
+    ['Área APP/RL',v('areaapp')!=='—'?v('areaapp')+' ha':'—'],
+    ['MO permanente',v('mdo')!=='—'?v('mdo')+' pessoas':'—'],
+    ['MO familiar',v('mdf')!=='—'?v('mdf')+' pessoas':'—'],
+    ['Nível tecnológico',v('tecnologia')],['Equipamentos',v('equipamentos')],
+    ['Crédito rural',v('credito')],['Cooperativa',v('cooperativa')],
+    ['Políticas públicas',v('politicas')],
+  ]);
+  document.getElementById('rswot').innerHTML=`
+    <div class="sr sf"><strong>💪 Forças</strong>${v('forcas')}</div>
+    <div class="sr fr"><strong>⚠️ Fraquezas</strong>${v('fraquezas')}</div>
+    <div class="sr op"><strong>🌱 Oportunidades</strong>${v('oport')}</div>
+    <div class="sr am"><strong>⛈ Ameaças</strong>${v('ameacas')}</div>`;
+
+  const rlist=regs();
+  document.getElementById('ru3').innerHTML=rows([
+    ['Objetivo principal',v('objetivo')],['Estratégia de racionalidade',v('racionalidade')],
+    ['Fonte de informação',v('fonte')],['Sistema utilizado',v('sistema')],
+    ['Indicador monitorado',v('indicador')],['Dificuldade de registro',v('difinfo')],
+  ]);
+  document.getElementById('rregs').innerHTML=rlist.length
+    ?'<div style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px">Registros realizados:</div><div class="tag-list">'+rlist.map(r=>`<span class="tag">${r}</span>`).join('')+'</div>'
+    :'<p style="font-size:.83rem;color:var(--muted)">Nenhum registro marcado.</p>';
+
+  document.getElementById('ru4a').innerHTML=rows([
+    ['Produto analisado',v('prod')],['Escala',v('escala')],
+    ['Quantidade (Qi)',v('qi')!=='—'?v('qi')+' '+v('unidade'):'—'],
+    ['Preço unitário (Pi)','R$ '+(parseFloat(v('pi'))||0).toLocaleString('pt-BR',{minimumFractionDigits:2})],
+    ['Postura empreendedora',v('postura')],['Inovação planejada',v('inovacao')],
+  ]);
+
+  // Indicadores adicionais — Unidade IV
+  const lucrativ2 = rb>0 ? (lucro/rb*100) : null;
+  const capital2  = n('cap');
+  const rentab2   = capital2>0 ? (lucro/capital2*100) : null;
+  const ibc2      = ct>0 ? rb/ct : null;
+  const cf_total2 = ct-cv;
+  const cvm2      = qi>0 ? cv/qi : 0;
+  const pe2       = (pi>0 && pi>cvm2) ? cf_total2/(pi-cvm2) : null;
+  const unid      = v('unidade') !== '—' ? v('unidade') : 'unidades';
+  const fmtP = x => x===null ? '—' : x.toFixed(1)+'%';
+  const fmtI = x => x===null ? '—' : x.toFixed(2);
+  const fmtE = x => x===null ? '—' : Math.ceil(x).toLocaleString('pt-BR')+' '+unid;
+
+  const cl=(val)=>val>=0?'pos':'neg';
+  document.getElementById('rfin').innerHTML=`
+    <h4>📊 Indicadores Econômicos (Unidade IV)</h4>
+    <div class="fr-row"><span>Renda Bruta Total — RBT = Pi × Qi</span><span class="fr-val warn">${fmt(rb)}</span></div>
+    <div class="fr-row"><span>(−) Custos Variáveis</span><span class="fr-val">${fmt(cv)}</span></div>
+    <div class="fr-row"><span>= Margem Bruta — MB = RBT − CV</span><span class="fr-val ${cl(mb)}">${fmt(mb)}</span></div>
+    <div class="fr-row"><span>(+) Custos Fixos Desembolsados</span><span class="fr-val">${fmt(cfd)}</span></div>
+    <div class="fr-row"><span>= Custo Operacional Efetivo — COE = CV + CF desembolsados</span><span class="fr-val">${fmt(coe)}</span></div>
+    <div class="fr-row"><span>(+) Mão de Obra Familiar + Depreciação</span><span class="fr-val">${fmt(mof+dep)}</span></div>
+    <div class="fr-row"><span>= Custo Operacional Total — COT = COE + MOF + D</span><span class="fr-val">${fmt(cot)}</span></div>
+    <div class="fr-row"><span>Renda Líquida Operacional — RLop = RBT − COT</span><span class="fr-val ${cl(rlop)}">${fmt(rlop)}</span></div>
+    <div class="fr-row"><span>(+) Custo de Oportunidade — Cop = Capital × ${v('taxa')}%</span><span class="fr-val">${fmt(cop)}</span></div>
+    <div class="fr-row"><span>Custo Total de Produção — CT = COT + Cop</span><span class="fr-val">${fmt(ct)}</span></div>
+    <div class="fr-row"><span>Lucro ou Renda Líquida — L = RBT − CT</span><span class="fr-val ${cl(lucro)}">${fmt(lucro)}</span></div>
+    <div style="border-top:1px solid rgba(255,255,255,.2);margin:10px 0 6px"></div>
+    <div style="font-size:.68rem;opacity:.6;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Indicadores Relativos</div>
+    <div class="fr-row"><span>Lucratividade — L / RBT × 100</span><span class="fr-val ${lucrativ2!==null&&lucrativ2>=0?'pos':'neg'}">${fmtP(lucrativ2)}</span></div>
+    <div class="fr-row"><span>Rentabilidade — L / Capital × 100</span><span class="fr-val ${rentab2!==null&&rentab2>=0?'pos':'neg'}">${fmtP(rentab2)}</span></div>
+    <div class="fr-row"><span>Índice Benefício/Custo — RBT / CT</span><span class="fr-val ${ibc2!==null&&ibc2>=1?'pos':'neg'}">${fmtI(ibc2)}</span></div>
+    <div class="fr-row"><span>Ponto de Equilíbrio Físico — Q = CF / (P − CVM)</span><span class="fr-val warn">${fmtE(pe2)}</span></div>`;
+
+  document.getElementById('ru5a').innerHTML=rows([
+    ['O que produzir',v('dec_oque')],['Quanto produzir',v('dec_qtd')],['Como produzir',v('dec_como')],
+    ['Viabilidade Técnica',sv('sc-tec')],['Viabilidade Econômica',sv('sc-eco')],
+    ['Viabilidade Política/Inst.',sv('sc-pol')],['Viabilidade Social/Amb.',sv('sc-amb')],
+  ]);
+  document.getElementById('ru5b').innerHTML=rows([
+    ['Foco: Qualidade dos processos',v('fproc')],
+    ['Foco: Pessoas (talentos humanos)',v('fpes')],
+    ['Foco: Meio ambiente',v('famb')],
+  ]);
+
+  const sl=strats();
+  document.getElementById('rstrats').innerHTML=sl.length
+    ?'<div style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:7px">Estratégias priorizadas:</div><div class="tag-list">'+sl.map(s=>`<span class="tag">${s.split(':')[0]}</span>`).join('')+'</div><div style="margin-top:10px">'+sl.map(s=>`<div style="font-size:.83rem;margin-bottom:4px;padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--gd);font-weight:800">→</span>${s}</div>`).join('')+'</div>'
+    :'<p style="font-size:.83rem;color:var(--muted)">Nenhuma estratégia selecionada.</p>';
+
+  // Perfil estratégico removido — não tem base no livro adotado
+  const ac=[];
+  if(v('a30')!=='—')ac.push(['30 dias',v('a30')]);
+  if(v('a6m')!=='—')ac.push(['6 meses',v('a6m')]);
+  if(v('alp')!=='—')ac.push(['Longo prazo',v('alp')]);
+  document.getElementById('racoes').innerHTML=ac.map(a=>`<li><strong>${a[0]}:</strong> ${a[1]}</li>`).join('')||'<li>Nenhuma ação definida.</li>';
+
+  const finData = {rb,cv,cfd,dep,mof,cop,mb,coe,cot,ct,rlop,lucro};
+  const diag = buildSmartDiagnostics(finData);
+  diag.fin = finData;
+  renderDiagnostics(diag);
+
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  for(let i=1;i<=5;i++){document.getElementById('d'+i).classList.remove('active');document.getElementById('d'+i).classList.add('done');}
+  const rp=document.getElementById('rp');
+  rp.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════════════════════════════════════════
+   PRÉ-PREENCHIMENTO — Fazenda Boa Esperança
+   Exemplo do Roteiro de Preenchimento ao Vivo
+══════════════════════════════════════════════ */
+function prefill() {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+
+  /* ── ETAPA 1 ── */
+  set('nome',      'Fazenda Boa Esperança — João Batista da Silva');
+  set('municipio', 'Maringá — PR');
+  set('area',      '80');
+  set('tipo_adm',  'Familiar');
+  set('regime',    'Proprietário');
+  set('atividade', 'Misto (lavoura + pecuária)');
+  set('produto',   'Soja, milho e bovinocultura de corte');
+  set('cadeia',    'Dentro da porteira (produtor rural)');
+  set('mercado',   'Cooperativa local para grãos e frigorífico regional para o gado');
+
+  // Funções administrativas: Planejar=2, Organizar=3, Dirigir=4, Controlar=1
+  [['sc-plan',2],['sc-org',3],['sc-dir',4],['sc-ctrl',1]].forEach(([id,v]) => {
+    document.querySelectorAll('#'+id+' .sb').forEach((b,i) => b.classList.toggle('sel', i+1===v));
+  });
+
+  /* ── ETAPA 2 ── */
+  set('areaprod',    '65');
+  set('areaapp',     '15');
+  set('mdo',         '2');
+  set('mdf',         '3');
+  set('tecnologia',  'Médio — mecanização básica');
+  set('equipamentos','Trator New Holland 100 cv, plantadeira de 13 linhas, pulverizador Jacto 2.000 L');
+  set('credito',     'Pronamp — Médio Produtor');
+  set('cooperativa', 'Sim — cooperativa de produção');
+  set('politicas',   'Proagro para seguro rural e assistência técnica da cooperativa');
+  set('forcas',      'Solo de alta fertilidade, terra própria sem arrendamento, localização próxima à cooperativa, equipe familiar comprometida');
+  set('fraquezas',   'Ausência de registros de custo de produção, sem escrituração zootécnica do rebanho, capital de giro limitado');
+  set('oport',       'Alta no preço da soja no mercado internacional, demanda crescente por proteína animal, linha Pronaf Mais Alimentos para investimento');
+  set('ameacas',     'Risco de estiagem, aumento do custo de fertilizantes importados, câmbio volátil');
+
+  /* ── ETAPA 3 ── */
+  set('objetivo',      'Combinação dos três objetivos');
+  set('racionalidade', 'Equilíbrio entre custo, risco e renda');
+  set('fonte',         'Cooperativa ou associação');
+  set('sistema',       'Caderno / controle manual em papel');
+  set('indicador',     'Produtividade em sacas por hectare (sc/ha)');
+  set('difinfo',       'Falta de tempo e falta de hábito');
+
+  const regsCheck = [
+    'Acompanhamento de preços de mercado',
+    'CAR — Cadastro Ambiental Rural'
+  ];
+  document.querySelectorAll('#reg-list input[type=checkbox]').forEach(cb => {
+    if (regsCheck.includes(cb.value)) {
+      cb.checked = true;
+      cb.closest('.cki').classList.add('chk');
+    }
+  });
+
+  /* ── ETAPA 4 ── */
+  set('prod',   'Soja — safra 2025/26');
+  set('escala', '50 ha de soja');
+  set('qi',     '3000');
+  set('pi',     '110');
+  set('unidade','saca 60 kg');
+  set('cv1', '8500');   set('cv2', '32000');  set('cv3', '18000');
+  set('cv4', '7000');   set('cv5', '4500');   set('cv6', '4950');
+  set('cv7', '6000');   set('cv8', '2000');
+  set('cf1', '42000');  set('cf2', '0');      set('cf3', '1200');
+  set('cf4', '3300');   set('cf5', '5000');
+
+  // Calculadora de Depreciação — 3 bens (método linear D = (Vi-Vf)/Vu)
+  const bens = [
+    { nome:'Trator New Holland 100 cv', vi:350000, vf:35000, vu:15 },
+    { nome:'Plantadeira 13 linhas',     vi:180000, vf:18000, vu:15 },
+    { nome:'Pulverizador Jacto 2.000 L',vi: 70000, vf: 7000, vu:10 },
+  ];
+  const depRows = document.querySelectorAll('.dep-row');
+  bens.forEach((b, i) => {
+    let row = depRows[i];
+    if (!row) { addDepRow(); row = document.querySelectorAll('.dep-row')[i]; }
+    if (!row) return;
+    const nome = row.querySelector('.dep-nome'); if (nome) nome.value = b.nome;
+    const vi   = row.querySelector('.dep-vi');   if (vi)   vi.value   = b.vi;
+    const vf   = row.querySelector('.dep-vf');   if (vf)   vf.value   = b.vf;
+    const vu   = row.querySelector('.dep-vu');   if (vu)   vu.value   = b.vu;
+  });
+  calcDep(); // calcula D total e popula #dep
+
+  set('mof',  '24000');
+  set('cap',  '900000');
+  set('taxa', '6');
+  set('postura', 'Empreendedora — visão de negócio, inovação e planejamento estratégico');
+  set('inovacao','GPS no trator para agricultura de precisão. Meta: migrar para monitoramento com sensores de solo — primeiro passo rumo à Agricultura 5.0');
+  calc();
+
+  /* ── ETAPA 5 ── */
+  set('dec_oque', 'Soja e milho em rotação de culturas, com terminação de bovinos de corte no período de entressafra — integração lavoura-pecuária para maximizar uso do solo.');
+  set('dec_qtd', '50 ha de soja e 15 ha de milho safrinha. Rebanho: 60 novilhos por ciclo de 90 dias. Escala alinhada com os recursos disponíveis.');
+  set('dec_como', 'Plantio direto convencional com GPS para agricultura de precisão. Meta de médio prazo: sensores de solo e Big Data.');
+
+  [['sc-tec',4],['sc-eco',3],['sc-pol',3],['sc-amb',2]].forEach(([id,v]) => {
+    document.querySelectorAll('#'+id+' .sb').forEach((b,i) => b.classList.toggle('sel', i+1===v));
+  });
+
+  set('fproc','Implantar ficha de controle individual dos novilhos: peso de entrada e saída, consumo de ração e ganho de peso diário. Eliminar amadorismo com dados zootécnicos confiáveis.');
+  set('fpes', 'Elaborar organograma com funções de cada membro da família e dos dois empregados. Liderança participativa e programa de capacitação.');
+  set('famb', 'Regularizar APPs no CAR. Córrego de 8 m de largura → faixa de 30 m de preservação de cada margem (Lei 12.651/2012). Manter mata ciliar.');
+
+  ['Finanças','Compras','Vendas'].forEach(nome => {
+    document.querySelectorAll('.stcard').forEach(card => {
+      if ((card.querySelector('.sttitle')?.textContent||'').includes(nome)) card.classList.add('sel');
+    });
+  });
+
+  set('a30','Abrir planilha de fluxo de caixa. Listar todos os custos fixos mensais. Calcular o custo de produção da soja da safra anterior com os dados disponíveis.');
+  set('a6m','Regularizar as APPs no CAR. Atualizar a DAP para acesso ao Pronamp. Implantar ficha de controle do rebanho. Definir funções por escrito para cada trabalhador.');
+  set('alp', 'Adquirir equipamento de agricultura de precisão. Instalar sensores de umidade do solo. Buscar certificação de rastreabilidade para diferencial de preço.');
+}
+
+window.addEventListener('DOMContentLoaded', prefill);
+</script>
+</body>
+</html>
